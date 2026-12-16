@@ -4,6 +4,13 @@
 
 A Playnite-style launcher for Windows with a console-style big-picture interface for TV and controllers, plus a desktop mode for quick launch.
 
+## Versioning
+
+- Each version covers about one day of work. The scope flexes: a day can ship more or less, depending on the work.
+- Version numbers increase with each release: `0.0.2a`, `0.0.3a`, and so on.
+- The letter marks the phase: `a` for alpha, `b` for beta, `r` for release.
+- A phase change starts a new letter at the next number (for example, `0.0.4b` after alpha work up to `0.0.3a`).
+
 ## License
 
 PolyForm Noncommercial 1.0.0. Free for personal and noncommercial use. Commercial use is not allowed.
