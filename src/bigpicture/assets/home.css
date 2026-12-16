@@ -1,0 +1,110 @@
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding-top: 8px;
+}
+
+.home-widgets {
+  display: flex;
+  gap: 20px;
+}
+
+.widget {
+  width: 360px;
+  height: 220px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 24px 28px;
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+  border: 3px solid transparent;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.widget.focused {
+  border-color: var(--focus-ring);
+  transform: scale(1.04);
+}
+
+.widget-label {
+  font-size: 18px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.widget-big {
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.widget-small {
+  font-size: 20px;
+  color: var(--text-dim);
+}
+
+.widget-bar {
+  height: 12px;
+  margin: 10px 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.widget-bar span {
+  display: block;
+  height: 100%;
+  background: var(--accent);
+}
+
+.home-heading {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+}
+
+.home-pins {
+  display: flex;
+  gap: 20px;
+  overflow-x: auto;
+  padding: 8px 4px 16px;
+}
+
+.home-pin {
+  flex: 0 0 240px;
+  width: 240px;
+  height: 240px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 18px;
+  border-radius: 18px;
+  border: 4px solid transparent;
+  color: #fff;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.home-pin.focused {
+  border-color: var(--focus-ring);
+  transform: scale(1.06);
+}
+
+.home-pin-title {
+  font-size: 24px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.home-empty {
+  margin: 0;
+  font-size: 22px;
+  color: var(--text-dim);
+}

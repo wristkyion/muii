@@ -1,0 +1,102 @@
+.ps-osk {
+  position: relative;
+  width: 1100px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 40px 28px 28px;
+  border-radius: 16px;
+  background: #1f1f1f;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+}
+
+.ps-osk-close {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-size: 26px;
+  color: #fff;
+  opacity: 0.8;
+}
+
+.ps-osk-row {
+  display: flex;
+  gap: 10px;
+}
+
+.ps-osk-key {
+  height: 64px;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  border: 3px solid transparent;
+  background: #3a3a3a;
+  color: #fff;
+  font-size: 30px;
+  transition: transform 0.12s, border-color 0.12s;
+}
+
+.ps-osk-key.action {
+  background: #2b2b2b;
+  font-size: 22px;
+}
+
+.ps-osk-key.on {
+  color: var(--focus-ring);
+}
+
+.ps-osk-key.done {
+  background: #1db5c8;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.ps-osk-key.focused {
+  border-color: #ffffff;
+  transform: scale(1.04);
+}
+
+.kb-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 400;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.kb-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.kb-title {
+  font-family: var(--font);
+  font-size: 26px;
+  color: #fff;
+}
+
+.kb-preview {
+  min-width: 700px;
+  min-height: 48px;
+  box-sizing: border-box;
+  padding: 8px 14px;
+  border-radius: 8px;
+  background: #111;
+  color: #fff;
+  font-family: var(--font);
+  font-size: 26px;
+  border-bottom: 3px solid #1db5c8;
+  word-break: break-all;
+}
+
+.kb-placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}

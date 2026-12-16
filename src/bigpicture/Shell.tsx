@@ -3,10 +3,8 @@ import { getCurrentWindow } from "@tauri-apps/api/window";
 import "../styles/tokens.css";
 import "./assets/shell.css";
 import { HomeScreen } from "./screens/HomeScreen";
-import { GameScreen } from "./screens/GameScreen";
-import { ShortcutScreen } from "./screens/ShortcutScreen";
+import { LibraryScreen } from "./screens/LibraryScreen";
 import { SettingsScreen } from "./screens/SettingsScreen";
-import { mediaShortcuts, appShortcuts } from "../data/shortcuts";
 import { buttonLabels } from "./controllerStyles";
 import { useApp } from "./AppState";
 
@@ -94,22 +92,18 @@ export default function Shell() {
       case "home":
         return <HomeScreen active={live} onBack={exitToMenu} />;
       case "game":
-        return <GameScreen active={live} onBack={exitToMenu} />;
+        return <LibraryScreen kind="game" title="Game" active={live} onBack={exitToMenu} />;
       case "media":
-        return (
-          <ShortcutScreen title="Media" items={mediaShortcuts} active={live} onBack={exitToMenu} />
-        );
+        return <LibraryScreen kind="media" title="Media" active={live} onBack={exitToMenu} />;
       case "apps":
-        return (
-          <ShortcutScreen title="Apps" items={appShortcuts} active={live} onBack={exitToMenu} />
-        );
+        return <LibraryScreen kind="app" title="Apps" active={live} onBack={exitToMenu} />;
       case "settings":
         return <SettingsScreen active={live} onBack={exitToMenu} />;
       default:
         return null;
     }
   }
-
+  
   const hints = inContent
     ? [
         { glyph: labels.confirm, text: "Select" },

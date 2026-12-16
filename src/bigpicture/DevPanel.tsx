@@ -1,5 +1,6 @@
 import { useApp } from "./AppState";
 import { controllerStyleList } from "./controllerStyles";
+import { addDummyItems, clearLibrary } from "./library";
 import { useListNav } from "./useListNav";
 
 export function DevPanel() {
@@ -12,6 +13,8 @@ export function DevPanel() {
 
   const actions = [
     { label: "Replay startup animation", run: () => { close(); replayStartup(); } },
+    { label: "Add test games, apps, media", run: () => addDummyItems() },
+    { label: "Clear library", run: () => clearLibrary() },
     { label: "Log out", run: () => { close(); logout(); } },
     { label: "Add new user", run: () => { close(); startAddUser(); } },
     { label: "Reset all profiles", run: () => { close(); resetAll(); } },

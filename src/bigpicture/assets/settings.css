@@ -1,0 +1,103 @@
+/* Category list panel, like the PS4 settings list */
+.set-panel {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 32px;
+  border-radius: 18px;
+  background: rgba(10, 14, 22, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.set-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+  font-size: 32px;
+  font-weight: 700;
+}
+
+.set-head-hint {
+  font-size: 18px;
+  font-weight: 400;
+  color: var(--text-dim);
+}
+
+.set-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+}
+
+.set-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 18px;
+  border-radius: 12px;
+  border: 3px solid transparent;
+  background: rgba(255, 255, 255, 0.04);
+  font-size: 24px;
+}
+
+.set-row.focused {
+  border-color: var(--focus-ring);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.set-icon {
+  flex: 0 0 40px;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.set-label {
+  flex: 1;
+}
+
+.set-val {
+  font-size: 20px;
+  color: var(--text-dim);
+}
+
+.set-footer {
+  display: flex;
+  gap: 28px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 2px solid rgba(255, 255, 255, 0.12);
+  font-size: 18px;
+  color: var(--text-dim);
+}
+
+/* Fullscreen settings: covers the top bar and top menu */
+.bp-fullscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  padding: 40px 56px 24px;
+  background: linear-gradient(160deg, var(--bg-1), var(--bg-2));
+  color: var(--text);
+  font-family: var(--font);
+}
+
+.bp-fullscreen .bp-screen {
+  flex: 1;
+  min-height: 0;
+}

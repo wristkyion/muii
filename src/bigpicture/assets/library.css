@@ -1,0 +1,149 @@
+/* Square tiles, the same size everywhere */
+.bp-tile {
+  flex: 0 0 260px;
+  width: 260px;
+  height: 260px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 16px;
+  border-radius: 14px;
+  border: 4px solid transparent;
+  color: #fff;
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.bp-tile.focused {
+  border-color: var(--focus-ring);
+  transform: scale(1.06);
+}
+
+.bp-tile.add {
+  align-items: center;
+  justify-content: center;
+  background: var(--surface);
+  border: 4px dashed var(--text-dim);
+  color: var(--text-dim);
+  font-size: 80px;
+}
+
+.bp-tile-title {
+  font-size: 24px;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.bp-tile-sub {
+  font-size: 16px;
+  opacity: 0.8;
+}
+
+.bp-sub.path {
+  font-size: 18px;
+  word-break: break-all;
+}
+
+/* Add flow */
+.auth-name.path {
+  min-width: 900px;
+  font-size: 26px;
+  word-break: break-all;
+}
+
+.add-kinds {
+  display: flex;
+  gap: 20px;
+}
+
+.add-kind {
+  padding: 26px 40px;
+  border-radius: 14px;
+  background: var(--surface);
+  font-size: 30px;
+  border: 3px solid transparent;
+}
+
+.add-kind.focused {
+  border-color: var(--focus-ring);
+}
+
+.add-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 640px;
+  font-size: 24px;
+}
+
+.add-summary span {
+  margin-right: 16px;
+  color: var(--text-dim);
+}
+
+.add-actions {
+  display: flex;
+  gap: 16px;
+}
+
+.add-action {
+  padding: 14px 34px;
+  border-radius: 10px;
+  background: var(--surface);
+  font-size: 24px;
+  border: 3px solid transparent;
+}
+
+.add-action.focused {
+  border-color: var(--focus-ring);
+}
+/* Form rows (add item and new user) */
+.add-form {
+  width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.add-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 26px;
+  border-radius: 12px;
+  background: var(--surface);
+  font-size: 26px;
+  border: 3px solid transparent;
+}
+
+.add-row.focused {
+  border-color: var(--focus-ring);
+}
+
+.add-row.primary {
+  justify-content: center;
+  background: var(--accent);
+  color: #fff;
+  font-weight: 700;
+}
+
+.add-row.center {
+  justify-content: center;
+}
+
+.add-label {
+  color: var(--text-dim);
+}
+
+.add-value {
+  font-weight: 600;
+}
+
+.add-value.placeholder {
+  font-weight: 400;
+  color: var(--text-dim);
+}
