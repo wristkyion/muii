@@ -3,7 +3,7 @@
 Working log of what we've built and fixed. Update this file before each commit.
 When a version is pushed, the finished items move into `CHANGELOGS.md`.
 
-## Current Phase: Phase 1, Alpha (0.0.2a)
+## Current Phase: Phase 1, Alpha (0.0.2a), started 2026-12-16
 
 ### Done
 

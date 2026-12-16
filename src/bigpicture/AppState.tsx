@@ -46,15 +46,9 @@ export function useApp(): AppValue {
 const DEV_PRESSES = 5;
 const DEV_WINDOW_MS = 3000;
 
-// On launch, go straight into the last profile if it has no PIN
-function withAutoLogin(s: SavedState): SavedState {
-  const last = s.profiles.find((p) => p.id === s.lastActiveId);
-  if (last && !last.pin && !s.activeId) return { ...s, activeId: last.id };
-  return s;
-}
-
 export function AppProvider({ children }: { children: ReactNode }) {
-  const [saved, setSaved] = useState<SavedState>(() => withAutoLogin(loadState()));
+  // Every launch starts logged out, so the selection screen always appears first
+  const [saved, setSaved] = useState<SavedState>(() => ({ ...loadState(), activeId: null }));
   const [startupDone, setStartupDone] = useState(false);
   const [addingUser, setAddingUser] = useState(false);
   const [devOpen, setDevOpen] = useState(false);

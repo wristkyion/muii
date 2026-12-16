@@ -90,3 +90,11 @@ export function addDummyItems() {
 export function clearLibrary() {
   save([]);
 }
+
+export function pinFirst(count: number) {
+  save(loadLibrary().map((item, i) => (i < count ? { ...item, pinned: true } : item)));
+}
+
+export function unpinAll() {
+  save(loadLibrary().map((item) => ({ ...item, pinned: false })));
+}

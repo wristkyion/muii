@@ -1,0 +1,20 @@
+.dev-overlay {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 300;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #7cfc9a;
+  font: 600 16px/1.4 Consolas, monospace;
+  pointer-events: none;
+}
+
+/* Turned on from Developer > Reduce motion */
+.reduce-motion *,
+.reduce-motion *::before,
+.reduce-motion *::after {
+  transition: none !important;
+  animation: none !important;
+}

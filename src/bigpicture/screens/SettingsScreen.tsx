@@ -3,6 +3,7 @@ import { useApp } from "../AppState";
 import { PinPad } from "../components/PinPad";
 import { TileRow, type Tile } from "../components/TileRow";
 import { controllerStyleList, nextStyle } from "../controllerStyles";
+import { toggleDevFlag, useDevFlags } from "../devFlags";
 import { checkPin, makePin } from "../pin";
 import "../assets/settings.css";
 
@@ -23,14 +24,16 @@ type Props = {
 };
 
 const noop = () => {};
+const onOff = (b: boolean) => (b ? "On" : "Off");
 
 const colors = ["#6d5efc", "#e4572e", "#29a19c", "#f3a712", "#3d5afe", "#c2185b", "#2e7d32"];
 
 export function SettingsScreen({ active, onBack }: Props) {
   const {
     activeProfile, controllerStyle, setControllerStyle,
-    devUnlocked, setDevOpen, logout, setPin, startAddUser,
+    devUnlocked, setDevOpen, logout, setPin, startAddUser, replayStartup,
   } = useApp();
+  const flags = useDevFlags();
 
   const [flow, setFlow] = useState<Flow | null>(null);
   const [catIndex, setCatIndex] = useState(0);
@@ -50,7 +53,7 @@ export function SettingsScreen({ active, onBack }: Props) {
       ]
     : [{ label: "Set PIN", value: "Off", run: () => startFlow("set") }];
 
-  const categories: Category[] = [
+  const allCategories: Category[] = [
     {
       id: "display",
       label: "Display",
@@ -107,13 +110,19 @@ export function SettingsScreen({ active, onBack }: Props) {
       label: "Developer",
       color: colors[5],
       items: [
+        { label: "Developer tools", value: "Open panel", run: () => setDevOpen(true) },
+        { label: "Show FPS", value: onOff(flags.fps), run: () => toggleDevFlag("fps") },
         {
-          label: "Developer tools",
-          value: devUnlocked ? "Open panel" : "Locked",
-          run: () => {
-            if (devUnlocked) setDevOpen(true);
-          },
+          label: "Show last input",
+          value: onOff(flags.inputDebug),
+          run: () => toggleDevFlag("inputDebug"),
         },
+        {
+          label: "Reduce motion",
+          value: onOff(flags.reduceMotion),
+          run: () => toggleDevFlag("reduceMotion"),
+        },
+        { label: "Replay startup", run: () => replayStartup() },
       ],
     },
     {
@@ -127,7 +136,12 @@ export function SettingsScreen({ active, onBack }: Props) {
     },
   ];
 
-  const items = categories[catIndex].items;
+  // Developer is only listed once developer tools are unlocked
+  const categories = allCategories.filter((c) => c.id !== "developer" || devUnlocked);
+
+  // If developer tools get locked while Developer is selected, fall back to a valid index
+  const safeCat = Math.min(catIndex, categories.length - 1);
+  const items = categories[safeCat].items;
 
   useEffect(() => {
     if (!active || flow) return;
@@ -224,7 +238,7 @@ export function SettingsScreen({ active, onBack }: Props) {
     return (
       <section className="bp-screen">
         <h1 className="bp-title">Settings</h1>
-        <TileRow tiles={tiles} index={catIndex} focused={active} />
+        <TileRow tiles={tiles} index={safeCat} focused={active} />
       </section>
     );
   }
@@ -234,7 +248,7 @@ export function SettingsScreen({ active, onBack }: Props) {
     <div className="bp-fullscreen">
       <section className="set-panel">
         <div className="set-head">
-          <span>{categories[catIndex].label}</span>
+          <span>{categories[safeCat].label}</span>
           <span className="set-head-hint">Esc to go back</span>
         </div>
 

@@ -5,6 +5,7 @@ import { StartupAnimation } from "./StartupAnimation";
 import { LoginScreen } from "./screens/LoginScreen";
 import { NewUserScreen } from "./screens/NewUserScreen";
 import { DevPanel } from "./DevPanel";
+import { DevOverlay } from "./DevOverlay";
 import Shell from "./Shell";
 
 // Decides which screen to show: startup, new user, login, or the main shell
@@ -26,6 +27,7 @@ export function Root() {
   return (
     <>
       {screen}
+      <DevOverlay />
       <DevPanel />
     </>
   );
