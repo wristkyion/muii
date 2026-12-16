@@ -1,0 +1,21 @@
+:root,
+[data-theme="dark"] {
+  --bg-1: #0b0d12;
+  --bg-2: #161a23;
+  --surface: #1c2028;
+  --text: #f4f6fa;
+  --text-dim: rgba(244, 246, 250, 0.6);
+  --accent: #6d5efc;
+  --focus-ring: #8f83ff;
+  --font: system-ui, sans-serif;
+}
+
+[data-theme="light"] {
+  --bg-1: #eef2f8;
+  --bg-2: #ffffff;
+  --surface: #ffffff;
+  --text: #14161c;
+  --text-dim: rgba(20, 22, 28, 0.6);
+  --accent: #3d5afe;
+  --focus-ring: #3d5afe;
+}
